@@ -1,6 +1,12 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Logo } from '@/components/logo'
 import { site } from '@/lib/site-data'
+
+export const metadata: Metadata = {
+  title: 'Privacy policy | PrestinPro Solution LTD',
+  alternates: { canonical: '/privacy-policy' },
+}
 
 export default function PrivacyPage() {
   return (

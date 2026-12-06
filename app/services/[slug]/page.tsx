@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -6,6 +7,20 @@ import { Logo } from '@/components/logo'
 import { services } from '@/lib/site-data'
 
 export function generateStaticParams() { return services.map((service) => ({ slug: service.slug })) }
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const service = services.find((item) => item.slug === slug)
+  if (!service) return {}
+  const title = `${service.title} in Mauritius | PrestinPro Solution LTD`
+  const description = `${service.description} Cleaning available island-wide across Mauritius.`
+  return {
+    title,
+    description,
+    alternates: { canonical: `/services/${slug}` },
+    openGraph: { title, description, url: `https://prestinpro.com/services/${slug}` },
+  }
+}
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const service = services.find((item) => item.slug === slug)

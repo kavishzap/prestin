@@ -3,8 +3,9 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, Award, BadgeCheck, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Droplets, Eye, Globe2, Menu, MessageCircle, Phone, Play, ShieldCheck, Sparkles, Star, Users, X } from 'lucide-react'
+import { ArrowUpRight, Award, BadgeCheck, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Droplets, Eye, Globe2, Mail, Menu, Phone, Play, ShieldCheck, Sparkles, Star, Users, X } from 'lucide-react'
 import { Logo } from '@/components/logo'
+import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { faqs, services, site, stats } from '@/lib/site-data'
 import gallery1 from './img/Screenshot 2026-12-06 at 18.24.11.png'
 import gallery2 from './img/Screenshot 2026-12-06 at 18.25.31.png'
@@ -38,7 +39,7 @@ function Header() {
   </div></header>
 }
 
-function Hero() { return <section id="top" className="hero"><div className="hero-bg" /><div className="hero-inner"><div className="hero-copy"><p className="eyebrow light">Professional cleaning services</p><h1>Detail, handled.<br /><em>Fully renewed.</em></h1><p className="hero-lede">Experience the difference of professional cleaning. From homes to offices, we bring freshness, comfort, and exceptional care to every space.</p><div className="hero-buttons"><Link href="#contact" className="button button-teal">Get a free quote <ArrowUpRight /></Link><Link href="#services" className="text-link light-link">Explore our services <ArrowUpRight /></Link></div><div className="hero-stats">{stats.map(([num, label]) => <div key={label}><strong>{num}</strong><span>{label}</span></div>)}</div></div><div className="hero-note"><div className="note-stars">★★★★★</div><p>“The kind of clean you notice the moment you walk in.”</p><span>— Demonstration testimonial</span></div></div></section> }
+function Hero() { return <section id="top" className="hero"><div className="hero-bg" /><div className="hero-inner"><div className="hero-copy"><p className="eyebrow light">Professional cleaning services</p><h1>Detail, handled.<br /><em>Fully renewed.</em></h1><p className="hero-lede">Experience the difference of professional cleaning. From homes to offices, we bring freshness, comfort, and exceptional care to every space.</p><div className="hero-buttons"><Link href="#contact" className="button button-teal">Get a free quote <ArrowUpRight /></Link><Link href="#services" className="text-link light-link">Explore our services <ArrowUpRight /></Link></div><div className="hero-stats">{stats.map(([num, label]) => <div key={label}><strong>{num}</strong><span>{label}</span></div>)}</div></div><div className="hero-note"><p className="hero-note-label">On every visit</p><ul><li><Check /> Supplies included</li><li><Globe2 /> Across Mauritius</li><li><Clock3 /> {site.hours}</li></ul></div></div></section> }
 
 function TrustStrip() { const items = [[ShieldCheck, 'Trained professionals', 'Carefully selected & prepared'], [CalendarDays, 'Reliable scheduling', 'Visits that work for you'], [Globe2, 'Mauritius-wide', 'Available island-wide'], [Users, 'Homes & businesses', 'One trusted cleaning team']]; return <section className="trust-strip"><div className="container trust-grid">{items.map(([Icon, title, text]) => <div className="trust-item" key={title as string}><Icon /><div><strong>{title as string}</strong><span>{text as string}</span></div></div>)}</div></section> }
 
@@ -184,7 +185,7 @@ function Contact() {
           <p>Share a few details and we’ll open WhatsApp with your quote request, ready to send.</p>
           <div className="contact-details">
             <a href={`tel:${site.phone.replaceAll(' ', '')}`}><Phone /> {site.phone}</a>
-            <a href={`mailto:${site.email}`}><MessageCircle /> {site.email}</a>
+            <a href={`mailto:${site.email}`}><Mail /> {site.email}</a>
             <span><Clock3 /> {site.hours}</span>
           </div>
         </div>
@@ -221,6 +222,6 @@ function Contact() {
   )
 }
 
-function Footer() { return <footer className="footer"><div className="container footer-grid"><div><Logo href="#top" className="footer-brand" light /><p>{site.description}</p><div className="socials"><a href={`https://wa.me/${site.whatsapp}`} aria-label="WhatsApp" target="_blank" rel="noreferrer"><MessageCircle /></a></div></div><div><h4>Explore</h4><Link href="#about">About us</Link><Link href="#services">Services</Link><Link href="#gallery">Gallery</Link><Link href="#faq">FAQ</Link></div><div><h4>Services</h4>{services.map(s => <Link href="#services" key={s.slug}>{s.title}</Link>)}</div><div><h4>Get in touch</h4><a href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><span>{site.location}</span><span>{site.hours}</span></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span><div><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms">Terms</Link></div></div></footer> }
+function Footer() { return <footer className="footer"><div className="container footer-grid"><div><Logo href="#top" className="footer-brand" light /><p>{site.description}</p><div className="socials"><a href={`https://wa.me/${site.whatsapp}`} aria-label="WhatsApp" target="_blank" rel="noreferrer"><WhatsAppIcon /></a></div></div><div><h4>Explore</h4><Link href="#about">About us</Link><Link href="#services">Services</Link><Link href="#gallery">Gallery</Link><Link href="#faq">FAQ</Link></div><div><h4>Services</h4>{services.map(s => <Link href="#services" key={s.slug}>{s.title}</Link>)}</div><div><h4>Get in touch</h4><a href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><span>{site.address}</span><span>{site.hours}</span></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span></div></footer> }
 
-export default function Page() { return <><Header /><main><Hero /><TrustStrip /><About /><Services /><WhyUs /><Process /><Gallery /><FAQ /><Contact /></main><Footer /><a className="whatsapp" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I would like to enquire about your cleaning services.')}`} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle /></a></> }
+export default function Page() { return <><Header /><main><Hero /><TrustStrip /><About /><Services /><WhyUs /><Process /><Gallery /><FAQ /><Contact /></main><Footer /><a className="whatsapp" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I would like to enquire about your cleaning services.')}`} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><WhatsAppIcon /></a></> }

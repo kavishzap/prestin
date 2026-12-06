@@ -22,11 +22,17 @@ button.gallery-photo{display:block;width:100%;height:100%;padding:0;border:0;bac
 .lightbox{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:72px 78px 64px;background:rgba(8,32,46,.88)}
 body:has(.lightbox) .whatsapp{display:none}
 .faq-grid{align-items:start}
-.faq-intro{position:sticky;top:112px}
-@media(max-width:760px){.faq-intro{position:static}}
+.hero-note .hero-note-label{margin:0 0 14px;color:var(--teal);font:700 11px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.hero-note ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.hero-note li{display:flex;align-items:center;gap:8px;color:var(--primary);font:13px/1.3 Arial,sans-serif}
+.hero-note li svg{width:15px;height:15px;color:var(--teal);flex:none}
+.faq-intro,.contact-copy{position:sticky;top:112px}
+@media(max-width:760px){.faq-intro,.contact-copy{position:static}}
+.whatsapp svg,.socials svg{height:auto}
 .footer-brand{background:transparent;padding:0;border-radius:0}
 .footer-brand .brand-logo-light{height:112px}
 @media(max-width:760px){.footer-brand .brand-logo-light{height:92px}}
+.legal-page p{max-width:540px;margin-bottom:16px}
 .lightbox-frame{position:relative;width:min(1100px,100%);height:min(78vh,820px)}
 .lightbox-image{object-fit:contain}
 .lightbox-controls{display:contents}

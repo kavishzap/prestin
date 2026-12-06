@@ -6,6 +6,7 @@ export const site = {
   whatsapp: '23058204501',
   email: 'prestinprosolutionltd@gmail.com',
   location: 'Mauritius',
+  address: 'Bhorrut Lane, Terre Rouge, Pamplemousses, Mauritius',
   hours: 'Mon–Sat · 8:00–18:00',
   description: 'Professional home and commercial cleaning with a thoughtful eye for detail, delivered across Mauritius.',
 }
